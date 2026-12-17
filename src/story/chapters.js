@@ -93,14 +93,15 @@ import * as changban from './changban.js';
 import * as chibi from './chibi.js';
 import * as dingjun from './dingjun.js';
 import * as ashkabus from './ashkabus.js';
+import * as kamus from './kamus.js';
 import { TRIALS } from './trials.js';
 import { cleared } from '../core/progress.js';
 
 // Historical data registry: also used for four distinct Free Battle maps and archived records.
 export const CHAPTERS = [hulao, changban, chibi, dingjun];
 // Public story release order and the single access policy, independent of saved progression.
-export const STORY_CHAPTERS = [ashkabus, ...CHAPTERS];
-export const STORY_STATUS = Object.freeze(Object.fromEntries(STORY_CHAPTERS.map((m) => [m.CH.id, m === ashkabus || m === hulao ? 'available' : 'comingSoon'])));
+export const STORY_CHAPTERS = [ashkabus, kamus, ...CHAPTERS.filter((m) => m !== hulao)];
+export const STORY_STATUS = Object.freeze(Object.fromEntries(STORY_CHAPTERS.map((m) => [m.CH.id, m === ashkabus || m === kamus ? 'available' : 'comingSoon'])));
 export const storyAvailable = (id) => STORY_STATUS[id] === 'available';
 export const FIRST_STORY = STORY_CHAPTERS.find((m) => storyAvailable(m.CH.id)).CH.id;
 export const nextStory = (id) => {
