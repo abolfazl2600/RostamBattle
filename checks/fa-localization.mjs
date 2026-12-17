@@ -103,7 +103,7 @@ function englishOnLine(line) {
   }
   return null;
 }
-assert.equal(Object.keys(BATTLE_DIALOGUE_FA).length, 33, 'Expected all Dingjun dialogue lines');
+assert.equal(Object.keys(BATTLE_DIALOGUE_FA).length, 47, 'Expected all Dingjun and Kamus dialogue lines');
 assert.equal(Object.keys(HULAO_DIALOGUE_FA).length, 56, 'Expected all Hulao dialogue lines');
 assert.equal(Object.keys(CHANGBAN_DIALOGUE_FA).length, 69, 'Expected all Changban dialogue lines');
 assert.equal(Object.keys(CHIBI_DIALOGUE_FA).length, 56, 'Expected all Chibi dialogue lines');
@@ -120,6 +120,30 @@ for (const id of chapters) {
   }
 }
 assert.ok(eventKeys.size >= 80, 'Unexpectedly low number of campaign events: ' + eventKeys.size);
+
+const kamusSource = readFileSync(new URL('../src/story/kamus.js', import.meta.url), 'utf8').split('\\n');
+let kamusDialogueCount = 0;
+for (const line of kamusSource) {
+  if (!/\\bwho:/.test(line)) continue;
+  const en = englishOnLine(line);
+  if (en) {
+    kamusDialogueCount++;
+    required(BATTLE_DIALOGUE_FA[en], 'Missing Kamus dialogue translation: ' + en);
+    assert.equal(battleTextFa(en), BATTLE_DIALOGUE_FA[en], 'Kamus dialogue must resolve to Persian: ' + en);
+  }
+}
+assert.equal(kamusDialogueCount, 14, 'Expected all 14 Kamus story dialogue lines');
+for (const line of kamusSource) {
+  if (!/\\b(obj|banner|fail):/.test(line)) continue;
+  const en = englishOnLine(line);
+  if (en) {
+    const fallback = line.match(/\\b(?:obj|banner|fail):\\s*\\{[^}]*?zh:\s*'([^']+)'/)?.[1];
+    if (fallback) assert.match(battleTextFa(en, fallback), persian, 'Kamus event must display Persian: ' + en);
+  }
+}
+assert.equal(battleTextFa('untranslated Kamus subtitle', 'این زیرنویس فارسیِ جایگزین است'), 'این زیرنویس فارسیِ جایگزین است',
+  'An unknown English key must use the supplied Persian text instead of leaking English');
+
 console.log('Persian narrative: four prologues, all hero endings, three trials, ' + eventKeys.size + ' scripted events OK');
 
 // Focused menu contracts: preserve record eligibility/counts and keep brand/bidi/contrast consistent.
