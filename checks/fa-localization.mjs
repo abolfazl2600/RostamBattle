@@ -132,7 +132,7 @@ for (const line of kamusSource) {
     assert.equal(battleTextFa(en), BATTLE_DIALOGUE_FA[en], 'Kamus dialogue must resolve to Persian: ' + en);
   }
 }
-assert.equal(kamusDialogueCount, 14, 'Expected all 14 Kamus story dialogue lines');
+assert.equal(kamusDialogueCount, 17, 'Expected all 17 Kamus dialogue and warning lines');
 for (const line of kamusSource) {
   if (!/\\b(obj|banner|fail):/.test(line)) continue;
   const en = englishOnLine(line);
