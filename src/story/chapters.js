@@ -100,7 +100,7 @@ import { cleared } from '../core/progress.js';
 export const CHAPTERS = [hulao, changban, chibi, dingjun];
 // Public story release order and the single access policy, independent of saved progression.
 export const STORY_CHAPTERS = [ashkabus, ...CHAPTERS];
-export const STORY_STATUS = Object.freeze(Object.fromEntries(STORY_CHAPTERS.map((m) => [m.CH.id, m === ashkabus ? 'available' : 'comingSoon'])));
+export const STORY_STATUS = Object.freeze(Object.fromEntries(STORY_CHAPTERS.map((m) => [m.CH.id, m === ashkabus || m === hulao ? 'available' : 'comingSoon'])));
 export const storyAvailable = (id) => STORY_STATUS[id] === 'available';
 export const FIRST_STORY = STORY_CHAPTERS.find((m) => storyAvailable(m.CH.id)).CH.id;
 export const nextStory = (id) => {
