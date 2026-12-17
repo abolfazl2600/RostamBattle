@@ -121,10 +121,10 @@ for (const id of chapters) {
 }
 assert.ok(eventKeys.size >= 80, 'Unexpectedly low number of campaign events: ' + eventKeys.size);
 
-const kamusSource = readFileSync(new URL('../src/story/kamus.js', import.meta.url), 'utf8').split('\\n');
+const kamusSource = readFileSync(new URL('../src/story/kamus.js', import.meta.url), 'utf8').split('\n');
 let kamusDialogueCount = 0;
 for (const line of kamusSource) {
-  if (!/\\bwho:/.test(line)) continue;
+  if (!/\bwho:/.test(line)) continue;
   const en = englishOnLine(line);
   if (en) {
     kamusDialogueCount++;
@@ -134,7 +134,7 @@ for (const line of kamusSource) {
 }
 assert.equal(kamusDialogueCount, 17, 'Expected all 17 Kamus dialogue and warning lines');
 for (const line of kamusSource) {
-  if (!/\\b(obj|banner|fail):/.test(line)) continue;
+  if (!/\b(obj|banner|fail):/.test(line)) continue;
   const en = englishOnLine(line);
   if (en) {
     const fallback = line.match(/\\b(?:obj|banner|fail):\\s*\\{[^}]*?zh:\s*'([^']+)'/)?.[1];
