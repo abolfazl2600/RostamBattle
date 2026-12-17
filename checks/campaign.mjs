@@ -6,7 +6,7 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve(id, context, next) {
   return id === 'three' ? { url: new URL('../vendor/three/three.module.js', import.meta.url).href, shortCircuit: true } : next(id, context);
 } });
-const [{ CHAPTERS, chapterOpen }, { createStory }, { MAPS }, world, events, difficulty, progress] = await Promise.all([
+const [{ CHAPTERS, STORY_CHAPTERS, storyAvailable, chapter, chapterOpen }, { createStory }, { MAPS }, world, events, difficulty, progress] = await Promise.all([
   import('../src/story/chapters.js'), import('../src/story/index.js'), import('../src/world/maps/index.js'),
   import('../src/world/map.js'), import('../src/core/events.js'), import('../src/core/difficulty.js'), import('../src/core/progress.js'),
 ]);
@@ -83,7 +83,7 @@ if (process.argv.includes('--defense') || process.argv.includes('--altar')) {
 }
 
 function fixture(ch, char, options = {}) {
-  world.loadMap(MAPS[ch]);
+  world.loadMap(MAPS[chapter(ch).CH.map]);
   const hero = { ...world.spawnPoint('story'), hp: 400, hpMax: 400, kos: 0, combo: 0, vz: 0, iframes: 0, dead: false };
   const actors = new Map(), officers = [], seen = { objectives: [], banners: [], lines: [], sets: [], actors: [], end: null };
   const game = { hero, frame: 0, diff: difficulty.DIFFS[1], timeScale: 1 };
@@ -170,7 +170,18 @@ for (const C of CHAPTERS) for (const char of C.CH.heroes) {
 const cold = run('hulao', 'guanyu', { coldWine: true });
 assert(!cold.banners.some((b) => b.includes('溫酒斬華雄')));
 assert(cold.lines.some((l) => l.includes('酒已涼了')));
+
 console.log('PASS guanyu cold wine remains winnable');
+
+// The second Persian campaign chapter is independently registered and winnable as Rostam.
+assert.equal(STORY_CHAPTERS[1].CH.id, 'kamus');
+assert(storyAvailable('kamus'));
+assert(!storyAvailable('hulao'), 'the original Hulao scenario must remain outside the Persian campaign');
+const kamus = run('kamus', 'rostam');
+assert(kamus.actors.some((a) => a.kit === 'xiahouyuan' && a.role === 'boss'), 'Kamus boss actor must spawn');
+assert(kamus.objectives.some((o) => o.zh.includes('کاموس')), 'Kamus objective must be presented');
+console.log('PASS Rostam/Kamus campaign chapter and boss events');
+
 
 // Changing to and from the spy objective must keep the original 120-second altar countdown.
 for (const char of ['zhugeliang', 'zhaoyun']) {
