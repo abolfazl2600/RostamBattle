@@ -168,6 +168,20 @@ export const BATTLE_EVENTS_FA = {
   "Ashkabus, the Turanian champion": "اشکبوس، پهلوان تورانی",
   "Turanian war drums sound — reinforcements arrive": "طبل‌های توران به صدا درآمد؛ نیروهای کمکی رسیدند!",
   "Ashkabus has been defeated": "اشکبوس شکست خورد!",
+  // Chapter II — Rostam and Kamus Kashani
+  "Break the Turanian vanguard on the plain": "سپاه پیشتاز توران را در دشت درهم بشکنید.",
+  "Defeat the Turanian vanguard champion": "پهلوان پیشتاز توران را شکست دهید.",
+  "Cross the pass and break Turan’s ambush": "از گذرگاه بگذرید و کمین توران را درهم بشکنید.",
+  "Defeat the Turanian ambush captain and his guard": "سالار کمین توران و نگهبانش را شکست دهید.",
+  "Defeat the remaining ambush guard": "نگهبان باقی‌ماندهٔ کمین را شکست دهید.",
+  "Advance toward the Turanian stronghold": "به سوی دژ توران پیشروی کنید.",
+  "Defeat the stronghold gate commanders": "فرماندهان دروازهٔ دژ را شکست دهید.",
+  "Defeat the second gate guard": "نگهبان دوم دروازه را شکست دهید.",
+  "Defeat Kamus Kashani": "کاموس کشانی را شکست دهید.",
+  "Turanian ambush! Enemies attack from both sides": "کمین توران! دشمن از دو سوی گذرگاه یورش آورده است.",
+  "The pass is clear — the stronghold lies ahead": "گذرگاه آزاد شد؛ دژ توران پیش روی سپاه ایران است.",
+  "Kamus Kashani enters the battlefield": "کاموس کشانی، پهلوان نامدار توران، به میدان آمد!",
+  "Rostam defeats Kamus Kashani": "رستم دستان، کاموس کشانی را شکست داد!",
 };
 
 const CASELESS_NAMES_FA = Object.fromEntries(
@@ -213,7 +227,22 @@ export const BATTLE_DIALOGUE_FA = {
   "Leave the reinforcements to me. Take Xiahou Yuan!": "نیروهای کمکی با من؛ تو شیا‌هو یوان را شکست بده!",
   "This old man will hold their reinforcements. Go, Zilong!": "من جلوی نیروهای کمکی را می‌گیرم. برو سهراب!",
   "Old Huang Zhong has cut down Xiahou Yuan!": "آرش کمانگیرِ کهنه‌کار شیا‌هو یوان را شکست داد!",
-  "Xiahou Yuan has fallen to Zhao Zilong of Changshan!": "شیا‌هو یوان به دست سهراب از چانگ‌شان شکست خورد!"
+  "Xiahou Yuan has fallen to Zhao Zilong of Changshan!",
+  // Chapter II — complete in-battle conversations
+  "Kamus Kashani has gathered Turan’s army and blocked our advance.": "کاموس کشانی سپاه توران را گرد آورده و راه پیشروی ما را بسته است.",
+  "Rostam, the enemy vanguard holds the plain. Open the way for Iran.": "رستم، پیشتازان دشمن در دشت صف کشیده‌اند. راه را برای سپاه ایران باز کن.",
+  "I am Rostam Dastan. I will not leave until Kamus is driven from this field.": "من رستم دستانم؛ تا کاموس را از میدان نرانم بازنمی‌گردم.",
+  "Rostam! This plain will be the grave of Iran’s champions!": "رستم! این دشت گورستان پهلوانان ایرانی خواهد شد!",
+  "Threats will not hold this road. Face me!": "راه را با تهدید نمی‌بندند؛ به میدان بیا!",
+  "The vanguard has fallen back, but an ambush waits in the pass.": "پیشتازان عقب نشستند؛ اما دشمن در گذرگاه کمین کرده است.",
+  "You are trapped, Iranian champion. You will not leave this pass alive!": "به دام افتادی، پهلوان ایرانی! از این گذرگاه زنده بیرون نمی‌روی!",
+  "Your ambush will not withstand Rostam’s spear!": "کمین شما نیز تاب نیزهٔ رستم را نخواهد آورد!",
+  "While Kamus lives, no Iranian will pass this gate!": "تا کاموس زنده است، هیچ ایرانی از این دروازه نخواهد گذشت!",
+  "So you are Rostam Dastan. Today I erase your name from the ranks of champions.": "پس تویی رستم دستان! امروز نامت را از دفتر پهلوانان پاک می‌کنم.",
+  "Kamus! The battlefield will answer your arrogance.": "کاموس! میدان نبرد پاسخ گستاخی تو را خواهد داد.",
+  "Warriors of Turan! Do not let Rostam reach me!": "ای جنگاوران توران! نگذارید رستم به من نزدیک شود!",
+  "Fortune favored you today, Rostam. The war between Iran and Turan is not over.": "امروز بخت با تو بود، رستم؛ اما جنگ ایران و توران هنوز پایان نیافته است.",
+  "As long as Iran is in danger, Rostam will never leave the field.": "تا ایران در خطر است، رستم هرگز از میدان بازنمی‌گردد.",
 };
 
 // Ashkabus-only lines keep the original Dingjun dialogue table stable.
@@ -440,5 +469,5 @@ export const CHIBI_DIALOGUE_FA = {
 
 export const battleTextFa = (en, fallback = '') => {
   if (!en) return fallback;
-  return BATTLE_EVENTS_FA[en] || ASHKABUS_DIALOGUE_FA[en] || BATTLE_DIALOGUE_FA[en] || HULAO_DIALOGUE_FA[en] || CHANGBAN_DIALOGUE_FA[en] || CHIBI_DIALOGUE_FA[en] || en;
+  return BATTLE_EVENTS_FA[en] || ASHKABUS_DIALOGUE_FA[en] || BATTLE_DIALOGUE_FA[en] || HULAO_DIALOGUE_FA[en] || CHANGBAN_DIALOGUE_FA[en] || CHIBI_DIALOGUE_FA[en] || fallback || en;
 };
