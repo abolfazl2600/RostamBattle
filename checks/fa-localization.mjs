@@ -50,6 +50,7 @@ console.log('Persian localization: 7 officers, 4 chapters, 4 trial/free entries,
 
 const heroRoutes = {
   hulao: ['liubei', 'guanyu', 'zhangfei'],
+  kamus: ['rostam'],
   changban: ['zhaoyun', 'zhangfei'],
   chibi: ['zhugeliang', 'zhaoyun'],
   dingjun: ['huangzhong', 'zhaoyun'],
@@ -170,7 +171,7 @@ const { storyMenuFa } = await import('../src/i18n/story-menu-fa.js');
 const ch1 = storyMenuFa('ashkabus');
 assert.match(ch1.description, /رستم.*اشکبوس/);
 assert.doesNotMatch(ch1.description, /موقت|اقتباس نهایی|دینگ.جون/);
-assert.equal(storyMenuFa('hulao').title, 'جنگ رستم و کاموس کشانی');
+assert.equal(storyMenuFa('kamus').title, 'نبرد رستم و کاموس کشانی');
 assert.equal(difficultyFa('hard').line, 'فرماندهان سرسخت‌ترند و برای جاخالی‌دادن باید زمان‌بندی دقیقی داشته باشید.');
 const titleSource = readFileSync(new URL('../src/ui/title.js', import.meta.url), 'utf8');
 assert(!titleSource.includes('نمونهٔ موقت با محتوای دینگ‌جون'), 'No developer placeholder in chapter menu');
