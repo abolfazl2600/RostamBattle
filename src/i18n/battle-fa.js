@@ -1,5 +1,7 @@
 // Presentation-only translations for battlefield names, objectives and scripted announcements.
 // Keep original English event keys unchanged in story data; only HUD rendering reads this table.
+// Presentation-only translations for battlefield names, objectives and scripted announcements.
+// Keep original English event keys unchanged in story data; only HUD rendering reads this table.
 export const BATTLE_NAMES_FA = {
   'Yuan Shao': 'یوان شائو', 'Yuan Shu': 'یوان شو', 'Cao Cao': 'سائو سائو',
   'Gongsun Zan': 'گونگ‌سون زان', 'Liu Bei': 'کیخسرو', 'Guan Yu': 'گودرز',
@@ -230,7 +232,7 @@ export const BATTLE_DIALOGUE_FA = {
   "Leave the reinforcements to me. Take Xiahou Yuan!": "نیروهای کمکی با من؛ تو شیا‌هو یوان را شکست بده!",
   "This old man will hold their reinforcements. Go, Zilong!": "من جلوی نیروهای کمکی را می‌گیرم. برو سهراب!",
   "Old Huang Zhong has cut down Xiahou Yuan!": "آرش کمانگیرِ کهنه‌کار شیا‌هو یوان را شکست داد!",
-  "Xiahou Yuan has fallen to Zhao Zilong of Changshan!",
+  "Xiahou Yuan has fallen to Zhao Zilong of Changshan!": "شیا‌هو یوان به دست سهرابِ چانگ‌شانی شکست خورد!",
   // Chapter II — complete in-battle conversations
   "Kamus Kashani has gathered Turan’s army and blocked our advance.": "کاموس کشانی سپاه توران را گرد آورده و راه پیشروی ما را بسته است.",
   "Rostam, the enemy vanguard holds the plain. Open the way for Iran.": "رستم، پیشتازان دشمن در دشت صف کشیده‌اند. راه را برای سپاه ایران باز کن.",
