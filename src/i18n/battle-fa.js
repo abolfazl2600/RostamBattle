@@ -246,6 +246,9 @@ export const BATTLE_DIALOGUE_FA = {
   "Warriors of Turan! Do not let Rostam reach me!": "ای جنگاوران توران! نگذارید رستم به من نزدیک شود!",
   "Fortune favored you today, Rostam. The war between Iran and Turan is not over.": "امروز بخت با تو بود، رستم؛ اما جنگ ایران و توران هنوز پایان نیافته است.",
   "As long as Iran is in danger, Rostam will never leave the field.": "تا ایران در خطر است، رستم هرگز از میدان بازنمی‌گردد.",
+  "Rostam, break the first Turanian line before advancing!": "رستم، پیش از پیشروی، نخست صف نخست سپاه توران را درهم بشکن!",
+  "The pass is trapped. Advance carefully!": "گذرگاه در کمین دشمن است؛ با احتیاط پیش برو!",
+  "The stronghold gate is still barred. Keep advancing.": "دروازهٔ دژ هنوز بسته است؛ پیشروی را ادامه بده.",
 };
 
 // Ashkabus-only lines keep the original Dingjun dialogue table stable.
