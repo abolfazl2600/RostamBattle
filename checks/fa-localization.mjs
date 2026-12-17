@@ -103,7 +103,7 @@ function englishOnLine(line) {
   }
   return null;
 }
-assert.equal(Object.keys(BATTLE_DIALOGUE_FA).length, 47, 'Expected all Dingjun and Kamus dialogue lines');
+assert.equal(Object.keys(BATTLE_DIALOGUE_FA).length, 50, 'Expected all Dingjun and Kamus dialogue and warning lines');
 assert.equal(Object.keys(HULAO_DIALOGUE_FA).length, 56, 'Expected all Hulao dialogue lines');
 assert.equal(Object.keys(CHANGBAN_DIALOGUE_FA).length, 69, 'Expected all Changban dialogue lines');
 assert.equal(Object.keys(CHIBI_DIALOGUE_FA).length, 56, 'Expected all Chibi dialogue lines');
